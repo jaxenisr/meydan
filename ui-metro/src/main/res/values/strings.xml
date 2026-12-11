@@ -96,6 +96,42 @@
     <string name="about_copyright">GPLv3. The core is Azahar.</string>
     <string name="about_source">https://github.com/jaxenisr/meydan</string>
 
+    <!-- Widget test page, build step 4 -->
+    <string name="test_widgets">widgets</string>
+    <string name="test_buttons">buttons</string>
+    <string name="test_toggle">toggle</string>
+    <string name="test_fields">fields</string>
+    <string name="test_choice">choice</string>
+    <string name="test_slider">slider</string>
+    <string name="test_tiles">tiles</string>
+    <string name="test_lists">lists</string>
+    <string name="test_progress">progress</string>
+    <string name="test_overlays">menus and messages</string>
+    <string name="test_loading">loading</string>
+    <string name="test_game_picture">game picture</string>
+    <string name="test_text_box">text box</string>
+    <string name="test_value">value</string>
+    <string name="test_open">open</string>
+    <string name="test_option_one">one</string>
+    <string name="test_option_two">two</string>
+    <string name="test_option_three">three</string>
+    <string name="test_option_four">four</string>
+    <string name="test_option_five">five</string>
+    <string name="test_square_tile">square tile</string>
+    <string name="test_wide_tile">wide tile</string>
+    <string name="test_accent_tile">accent tile</string>
+    <string name="test_check">check</string>
+    <string name="test_radio_one">first choice</string>
+    <string name="test_radio_two">second choice</string>
+    <string name="test_game_name">a game</string>
+    <string name="test_game_subtitle">last played today</string>
+    <string name="test_toast">toast</string>
+    <string name="test_error">This is an error banner.</string>
+    <string name="test_empty_title">nothing here</string>
+    <string name="test_empty_message">The list is empty.</string>
+    <string name="test_dialog_message">This is a message dialog. It has no card and no shadow.</string>
+    <string name="test_max">/ 100</string>
+
     <!-- Accent names, in palette order -->
     <string-array name="accent_names">
         <item>lime</item>

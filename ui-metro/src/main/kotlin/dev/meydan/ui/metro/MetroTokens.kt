@@ -159,6 +159,7 @@ object MetroTokens {
     const val toastLife = 4000
 
     const val tapTarget = 48f
+    const val errorBarWidth = 4f
     const val dialogGap = 8f
 
     // ------------------------------------------------------------------- colours
@@ -430,4 +431,5 @@ class MetroMetrics(val scale: Float) {
     val dialogGap: Dp get() = dp(MetroTokens.dialogGap)
 
     val tapTarget: Dp get() = dp(MetroTokens.tapTarget)
+    val errorBarWidth: Dp get() = dp(MetroTokens.errorBarWidth)
 }
