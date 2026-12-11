@@ -1,0 +1,17 @@
+# Android / Gradle output
+*.iml
+.gradle/
+local.properties
+.idea/
+.DS_Store
+build/
+captures/
+.externalNativeBuild
+.cxx
+.cxx/
+*.apk
+*.aab
+
+# Tooling scratch
+design/compare/*.png
+design/reference/*.png

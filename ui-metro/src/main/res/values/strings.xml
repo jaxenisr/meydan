@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App -->
+    <string name="app_name">meydan</string>
+    <string name="loading">loading…</string>
+    <string name="close">close</string>
+    <string name="cancel">cancel</string>
+    <string name="ok">ok</string>
+    <string name="on">on</string>
+    <string name="off">off</string>
+    <string name="value_native">native</string>
+
+    <!-- Pages -->
+    <string name="page_system">system</string>
+    <string name="page_library">library</string>
+    <string name="page_about">about</string>
+    <string name="page_settings">settings</string>
+    <string name="page_graphics">graphics</string>
+    <string name="page_controls">controls</string>
+    <string name="page_audio">audio</string>
+    <string name="page_volume">volume</string>
+    <string name="page_licenses">licenses</string>
+    <string name="page_theme">theme</string>
+    <string name="page_accent_colours">accent colours</string>
+    <string name="page_home">home</string>
+    <string name="page_system_files">system files</string>
+    <string name="page_gpu_driver">gpu driver</string>
+
+    <!-- Tiles and rows -->
+    <string name="tile_settings">settings</string>
+    <string name="tile_graphics">graphics</string>
+    <string name="tile_controls">controls</string>
+    <string name="tile_audio">audio</string>
+    <string name="tile_gpu_driver">gpu driver</string>
+    <string name="tile_system_files">system files</string>
+    <string name="tile_theme">theme</string>
+    <string name="tile_home">home</string>
+    <string name="tile_licenses">licenses</string>
+    <string name="tile_source_code">source code</string>
+    <string name="tile_multiplayer">multiplayer</string>
+    <string name="tile_folder">folder</string>
+    <string name="action_search">search</string>
+    <string name="action_install_cia">install cia</string>
+    <string name="action_refresh">refresh</string>
+
+    <!-- Sections -->
+    <string name="section_games">games</string>
+    <string name="section_system">system</string>
+    <string name="section_about">about</string>
+    <string name="section_now_playing">now playing</string>
+    <string name="section_collection">collection</string>
+    <string name="section_find_music">find music</string>
+    <string name="section_volume">volume</string>
+    <string name="section_output">output</string>
+    <string name="section_media">media</string>
+
+    <!-- Menus -->
+    <string name="menu_play">Play</string>
+    <string name="menu_favorite">Favorite</string>
+    <string name="menu_remove">Remove</string>
+    <string name="menu_properties">Properties</string>
+    <string name="menu_connect_artic_base">Connect to artic base</string>
+    <string name="menu_share_log">Share log</string>
+    <string name="menu_install_cia_file">Install cia file</string>
+    <string name="menu_system_files">System files</string>
+    <string name="menu_gpu_driver_management">Gpu driver management</string>
+
+    <!-- Settings -->
+    <string name="setting_internal_resolution">internal resolution</string>
+    <string name="setting_accurate_multiplication">accurate multiplication</string>
+    <string name="setting_texture_filter">texture filter</string>
+    <string name="setting_system_gpu_driver">system gpu driver</string>
+    <string name="setting_choose_user_directory">choose a user directory</string>
+    <string name="setting_change_emulator_settings">change emulator settings</string>
+    <string name="setting_use_accurate_multiplication">use accurate multiplication in hardware shaders</string>
+
+    <!-- Theme -->
+    <string name="theme_background">background</string>
+    <string name="theme_dark">dark</string>
+    <string name="theme_light">light</string>
+    <string name="theme_accent_colour">accent colour</string>
+    <string name="theme_choose_photo">choose photo</string>
+    <string name="theme_paragraph">The accent paints the app. Pick one colour and every tile, switch and slider follows it.</string>
+
+    <!-- Audio -->
+    <string name="audio_vibrate">vibrate</string>
+    <string name="audio_select_output">select output</string>
+    <string name="audio_media">media</string>
+
+    <!-- Lists and states -->
+    <string name="library_empty">No games yet. Install a cia file to start.</string>
+    <string name="library_last_played">last played</string>
+    <string name="library_play_count">play count</string>
+    <string name="about_version">version %1$s</string>
+    <string name="about_description">A 3DS frontend with the look and motion of Windows Phone.</string>
+    <string name="about_copyright">GPLv3. The core is Azahar.</string>
+    <string name="about_source">https://github.com/jaxenisr/meydan</string>
+
+    <!-- Accent names, in palette order -->
+    <string-array name="accent_names">
+        <item>lime</item>
+        <item>green</item>
+        <item>emerald</item>
+        <item>teal</item>
+        <item>cyan</item>
+        <item>cobalt</item>
+        <item>indigo</item>
+        <item>violet</item>
+        <item>pink</item>
+        <item>magenta</item>
+        <item>crimson</item>
+        <item>red</item>
+        <item>orange</item>
+        <item>amber</item>
+        <item>yellow</item>
+        <item>brown</item>
+        <item>olive</item>
+        <item>steel</item>
+        <item>mauve</item>
+        <item>taupe</item>
+    </string-array>
+</resources>
