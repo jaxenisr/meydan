@@ -43,6 +43,7 @@ import kotlin.math.roundToInt
 class MetroPage(
     val title: String,
     val appName: String,
+    val showTitle: Boolean = true,
     val circles: List<BarCircle> = emptyList(),
     val menuItems: List<String> = emptyList(),
     val content: @Composable (Modifier) -> Unit,

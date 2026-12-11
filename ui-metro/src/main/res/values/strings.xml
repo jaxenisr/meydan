@@ -9,6 +9,10 @@
     <string name="on">on</string>
     <string name="off">off</string>
     <string name="value_native">native</string>
+    <string name="value_linear">linear</string>
+    <string name="value_system">system</string>
+    <string name="audio_max">/ 100</string>
+    <string name="licenses_text">meydan is licensed under the GNU General Public License, version 3 or later.\n\nThe emulator core is Azahar, https://github.com/azahar-emu/azahar, licensed under the GNU General Public License, version 3 or later. It is used as an unmodified git submodule in core/.\n\nEvery public build of meydan must ship with the source of the matching commit. The source is at https://github.com/jaxenisr/meydan.\n\nThis program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.</string>
 
     <!-- Pages -->
     <string name="page_system">system</string>

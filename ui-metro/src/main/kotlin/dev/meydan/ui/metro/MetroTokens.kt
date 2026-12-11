@@ -160,6 +160,7 @@ object MetroTokens {
 
     const val tapTarget = 48f
     const val errorBarWidth = 4f
+    const val bodyLineHeight = 1.4f
     const val dialogGap = 8f
 
     // ------------------------------------------------------------------- colours

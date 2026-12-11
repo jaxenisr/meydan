@@ -14,22 +14,57 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import dev.meydan.ui.metro.LocalMetroMetrics
 import dev.meydan.ui.metro.R
+import dev.meydan.ui.metro.shell.LocalMetroNavigator
+import dev.meydan.ui.metro.shell.MetroPage
 import dev.meydan.ui.metro.widgets.MetroTile
 
 /** The system page: eight tiles, two columns, in the spec order. */
 @Composable
 fun SystemPage(modifier: Modifier = Modifier) {
     val m = LocalMetroMetrics.current
-    val labels = listOf(
-        stringResource(R.string.tile_settings),
-        stringResource(R.string.tile_graphics),
-        stringResource(R.string.tile_controls),
-        stringResource(R.string.tile_audio),
-        stringResource(R.string.tile_gpu_driver),
-        stringResource(R.string.tile_system_files),
-        stringResource(R.string.tile_theme),
-        stringResource(R.string.tile_home),
+    val navigator = LocalMetroNavigator.current
+    val appName = stringResource(R.string.app_name)
+
+    val settingsPage = MetroPage(
+        title = stringResource(R.string.page_settings),
+        appName = appName,
+        menuItems = listOf(
+            stringResource(R.string.menu_system_files),
+            stringResource(R.string.menu_gpu_driver_management),
+            stringResource(R.string.menu_share_log),
+        ),
+        content = { SettingsPage(it) },
     )
+    val graphicsPage = MetroPage(
+        title = stringResource(R.string.page_graphics),
+        appName = appName,
+        menuItems = listOf(stringResource(R.string.menu_gpu_driver_management)),
+        content = { GraphicsPage(it) },
+    )
+    val audioPage = MetroPage(
+        title = stringResource(R.string.page_audio),
+        appName = appName,
+        menuItems = listOf(stringResource(R.string.menu_share_log)),
+        content = { AudioPage(it) },
+    )
+    val themePage = MetroPage(
+        title = stringResource(R.string.page_theme),
+        appName = appName,
+        showTitle = false,
+        content = { ThemePage(it) },
+    )
+
+    val tiles: List<Pair<String, () -> Unit>> = listOf(
+        stringResource(R.string.tile_settings) to { navigator?.push(settingsPage) },
+        stringResource(R.string.tile_graphics) to { navigator?.push(graphicsPage) },
+        stringResource(R.string.tile_controls) to {},
+        stringResource(R.string.tile_audio) to { navigator?.push(audioPage) },
+        stringResource(R.string.tile_gpu_driver) to {},
+        stringResource(R.string.tile_system_files) to {},
+        stringResource(R.string.tile_theme) to { navigator?.push(themePage) },
+        stringResource(R.string.tile_home) to {},
+    )
+
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -41,10 +76,10 @@ fun SystemPage(modifier: Modifier = Modifier) {
             modifier = Modifier.padding(horizontal = m.contentMargin),
             verticalArrangement = Arrangement.spacedBy(m.tileGap),
         ) {
-            labels.chunked(2).forEach { pair ->
+            tiles.chunked(2).forEach { pair ->
                 Row(horizontalArrangement = Arrangement.spacedBy(m.tileGap)) {
-                    pair.forEach { label ->
-                        MetroTile(label = label, onClick = {})
+                    pair.forEach { (label, action) ->
+                        MetroTile(label = label, onClick = action)
                     }
                 }
             }

@@ -5,28 +5,40 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import dev.meydan.ui.metro.pages.AboutPage
 import dev.meydan.ui.metro.pages.LibraryPage
 import dev.meydan.ui.metro.pages.SystemPage
+import dev.meydan.ui.metro.shell.LocalMetroNavigator
+import dev.meydan.ui.metro.shell.MetroNavigator
 import dev.meydan.ui.metro.shell.MetroPage
+import dev.meydan.ui.metro.shell.MetroPushedPages
 import dev.meydan.ui.metro.shell.MetroShell
+import dev.meydan.ui.metro.theme.LocalMetroThemeController
+import dev.meydan.ui.metro.theme.MetroSettingsStore
+import dev.meydan.ui.metro.theme.MetroThemeController
 import dev.meydan.ui.metro.widgets.BarCircle
 import dev.meydan.ui.metro.widgets.BarGlyph
 import dev.meydan.ui.metro.widgets.Glyph
 
 /**
- * The one entry point of the UI. It owns the scale factor, the theme and the
- * list of top-level pages. The app module calls it and does nothing else.
+ * The one entry point of the UI. It owns the scale factor, the saved theme and
+ * the page stack. The app module calls it and does nothing else.
  */
 @Composable
-fun MetroApp(
-    theme: MetroThemeState = MetroThemeState(),
-    version: String = "0.1.0",
-) {
-    val colors = if (theme.dark) DarkColors else LightColors
+fun MetroApp(version: String = "0.1.0") {
+    val context = LocalContext.current
+    val controller = remember { MetroThemeController(MetroSettingsStore.load(context)) }
+    LaunchedEffect(controller.state) {
+        MetroSettingsStore.save(context, controller.state)
+    }
+    val navigator = remember { MetroNavigator() }
+    val colors = if (controller.state.dark) DarkColors else LightColors
+
     BoxWithConstraints(
         modifier = Modifier
             .fillMaxSize()
@@ -37,7 +49,9 @@ fun MetroApp(
         CompositionLocalProvider(
             LocalMetroMetrics provides metrics,
             LocalMetroColors provides colors,
-            LocalMetroAccent provides theme.accent,
+            LocalMetroAccent provides controller.state.accent,
+            LocalMetroNavigator provides navigator,
+            LocalMetroThemeController provides controller,
         ) {
             MetroShell(
                 pages = listOf(
@@ -79,6 +93,7 @@ fun MetroApp(
                     ),
                 ),
             )
+            MetroPushedPages(navigator)
         }
     }
 }
