@@ -78,6 +78,23 @@
     <string name="setting_change_emulator_settings">change emulator settings</string>
     <string name="setting_use_accurate_multiplication">use accurate multiplication in hardware shaders</string>
 
+    <!-- Setting choices -->
+    <string-array name="resolution_options">
+        <item>native</item>
+        <item>1x</item>
+        <item>2x</item>
+        <item>3x</item>
+        <item>4x</item>
+    </string-array>
+    <string-array name="texture_filter_options">
+        <item>linear</item>
+        <item>nearest</item>
+    </string-array>
+    <string-array name="gpu_driver_options">
+        <item>system</item>
+        <item>custom</item>
+    </string-array>
+
     <!-- Theme -->
     <string name="theme_background">background</string>
     <string name="theme_dark">dark</string>

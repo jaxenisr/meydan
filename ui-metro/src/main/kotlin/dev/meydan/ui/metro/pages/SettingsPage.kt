@@ -5,21 +5,22 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import dev.meydan.ui.metro.LocalMetroMetrics
 import dev.meydan.ui.metro.R
+import dev.meydan.ui.metro.settings.LocalMetroAppSettings
+import dev.meydan.ui.metro.settings.MetroAppSettings
+import dev.meydan.ui.metro.settings.MetroAppSettingsController
 import dev.meydan.ui.metro.shell.LocalMetroNavigator
 import dev.meydan.ui.metro.shell.LocalMetroPageHeaderInset
+import dev.meydan.ui.metro.shell.MetroNavigator
 import dev.meydan.ui.metro.shell.MetroPage
 import dev.meydan.ui.metro.shell.rememberMetroPageScrollState
+import dev.meydan.ui.metro.widgets.MetroListPickerPage
 import dev.meydan.ui.metro.widgets.MetroSettingsRow
 import dev.meydan.ui.metro.widgets.MetroSwitch
 
@@ -28,18 +29,10 @@ import dev.meydan.ui.metro.widgets.MetroSwitch
 fun SettingsPage(modifier: Modifier = Modifier) {
     val m = LocalMetroMetrics.current
     val navigator = LocalMetroNavigator.current
+    val settings = LocalMetroAppSettings.current
+    val state = settings?.state ?: MetroAppSettings()
     val appName = stringResource(R.string.app_name)
-    var accurate by remember { mutableStateOf(true) }
 
-    val graphicsPage = MetroPage(
-        title = stringResource(R.string.page_graphics),
-        appName = appName,
-        menuItems = listOf(
-            stringResource(R.string.menu_system_files),
-            stringResource(R.string.menu_gpu_driver_management),
-        ),
-        content = { GraphicsPage(it) },
-    )
     val audioPage = MetroPage(
         title = stringResource(R.string.page_audio),
         appName = appName,
@@ -61,31 +54,11 @@ fun SettingsPage(modifier: Modifier = Modifier) {
             .padding(bottom = m.appBarHeight + m.sectionTopGap),
     ) {
         Spacer(Modifier.height(LocalMetroPageHeaderInset.current + m.headerGap))
-        MetroSettingsRow(
-            label = stringResource(R.string.setting_internal_resolution),
-            value = stringResource(R.string.value_native),
-            showChevron = true,
-            onClick = { navigator?.push(graphicsPage) },
-        )
-        MetroSettingsRow(
-            label = stringResource(R.string.setting_accurate_multiplication),
-            description = stringResource(R.string.setting_use_accurate_multiplication),
-            control = {
-                MetroSwitch(checked = accurate, onCheckedChange = { accurate = it })
-            },
-            onClick = { accurate = !accurate },
-        )
-        MetroSettingsRow(
-            label = stringResource(R.string.setting_texture_filter),
-            value = stringResource(R.string.value_linear),
-            showChevron = true,
-            onClick = { navigator?.push(graphicsPage) },
-        )
-        MetroSettingsRow(
-            label = stringResource(R.string.setting_system_gpu_driver),
-            value = stringResource(R.string.value_system),
-            showChevron = true,
-            onClick = { navigator?.push(graphicsPage) },
+        EmulatorRows(
+            appName = appName,
+            navigator = navigator,
+            controller = settings,
+            state = state,
         )
         MetroSettingsRow(
             label = stringResource(R.string.setting_choose_user_directory),
@@ -110,7 +83,8 @@ fun SettingsPage(modifier: Modifier = Modifier) {
 @Composable
 fun GraphicsPage(modifier: Modifier = Modifier) {
     val m = LocalMetroMetrics.current
-    var accurate by remember { mutableStateOf(true) }
+    val settings = LocalMetroAppSettings.current
+    val state = settings?.state ?: MetroAppSettings()
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -119,26 +93,103 @@ fun GraphicsPage(modifier: Modifier = Modifier) {
             .padding(bottom = m.appBarHeight + m.sectionTopGap),
     ) {
         Spacer(Modifier.height(LocalMetroPageHeaderInset.current + m.headerGap))
-        MetroSettingsRow(
-            label = stringResource(R.string.setting_internal_resolution),
-            value = stringResource(R.string.value_native),
-            showChevron = true,
-        )
-        MetroSettingsRow(
-            label = stringResource(R.string.setting_accurate_multiplication),
-            description = stringResource(R.string.setting_use_accurate_multiplication),
-            control = { MetroSwitch(checked = accurate, onCheckedChange = { accurate = it }) },
-            onClick = { accurate = !accurate },
-        )
-        MetroSettingsRow(
-            label = stringResource(R.string.setting_texture_filter),
-            value = stringResource(R.string.value_linear),
-            showChevron = true,
-        )
-        MetroSettingsRow(
-            label = stringResource(R.string.setting_system_gpu_driver),
-            value = stringResource(R.string.value_system),
-            showChevron = true,
+        EmulatorRows(
+            appName = stringResource(R.string.app_name),
+            navigator = LocalMetroNavigator.current,
+            controller = settings,
+            state = state,
         )
     }
+}
+
+/**
+ * The four emulator rows. The two pages share them, so the labels, the values
+ * and the pickers cannot drift apart.
+ */
+@Composable
+private fun EmulatorRows(
+    appName: String,
+    navigator: MetroNavigator?,
+    controller: MetroAppSettingsController?,
+    state: MetroAppSettings,
+) {
+    val resolutions = stringArrayResource(R.array.resolution_options).toList()
+    val filters = stringArrayResource(R.array.texture_filter_options).toList()
+    val drivers = stringArrayResource(R.array.gpu_driver_options).toList()
+
+    val resolutionPage = MetroPage(
+        title = stringResource(R.string.setting_internal_resolution),
+        appName = appName,
+        content = {
+            MetroListPickerPage(
+                options = resolutions,
+                selectedIndex = state.resolution,
+                onSelect = { index ->
+                    controller?.setResolution(index)
+                    navigator?.pop()
+                },
+                modifier = it,
+            )
+        },
+    )
+    val filterPage = MetroPage(
+        title = stringResource(R.string.setting_texture_filter),
+        appName = appName,
+        content = {
+            MetroListPickerPage(
+                options = filters,
+                selectedIndex = state.textureFilter,
+                onSelect = { index ->
+                    controller?.setTextureFilter(index)
+                    navigator?.pop()
+                },
+                modifier = it,
+            )
+        },
+    )
+    val driverPage = MetroPage(
+        title = stringResource(R.string.setting_system_gpu_driver),
+        appName = appName,
+        content = {
+            MetroListPickerPage(
+                options = drivers,
+                selectedIndex = state.gpuDriver,
+                onSelect = { index ->
+                    controller?.setGpuDriver(index)
+                    navigator?.pop()
+                },
+                modifier = it,
+            )
+        },
+    )
+
+    MetroSettingsRow(
+        label = stringResource(R.string.setting_internal_resolution),
+        value = resolutions.getOrElse(state.resolution) { resolutions.first() },
+        showChevron = true,
+        onClick = { navigator?.push(resolutionPage) },
+    )
+    MetroSettingsRow(
+        label = stringResource(R.string.setting_accurate_multiplication),
+        description = stringResource(R.string.setting_use_accurate_multiplication),
+        control = {
+            MetroSwitch(
+                checked = state.accurateMultiplication,
+                onCheckedChange = { controller?.setAccurate(it) },
+            )
+        },
+        onClick = { controller?.setAccurate(!state.accurateMultiplication) },
+    )
+    MetroSettingsRow(
+        label = stringResource(R.string.setting_texture_filter),
+        value = filters.getOrElse(state.textureFilter) { filters.first() },
+        showChevron = true,
+        onClick = { navigator?.push(filterPage) },
+    )
+    MetroSettingsRow(
+        label = stringResource(R.string.setting_system_gpu_driver),
+        value = drivers.getOrElse(state.gpuDriver) { drivers.first() },
+        showChevron = true,
+        onClick = { navigator?.push(driverPage) },
+    )
 }

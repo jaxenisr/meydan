@@ -15,6 +15,9 @@ import dev.meydan.ui.metro.library.rememberMetroLibrary
 import dev.meydan.ui.metro.pages.AboutPage
 import dev.meydan.ui.metro.pages.LibraryPage
 import dev.meydan.ui.metro.pages.SystemPage
+import dev.meydan.ui.metro.settings.LocalMetroAppSettings
+import dev.meydan.ui.metro.settings.MetroAppSettingsController
+import dev.meydan.ui.metro.settings.MetroAppSettingsStore
 import dev.meydan.ui.metro.shell.LocalMetroNavigator
 import dev.meydan.ui.metro.shell.MetroNavigator
 import dev.meydan.ui.metro.shell.MetroPage
@@ -39,6 +42,12 @@ fun MetroApp(version: String = "0.1.0") {
     LaunchedEffect(controller.state) {
         MetroSettingsStore.save(context, controller.state)
     }
+    val emulator = remember {
+        MetroAppSettingsController(MetroAppSettingsStore.load(context))
+    }
+    LaunchedEffect(emulator.state) {
+        MetroAppSettingsStore.save(context, emulator.state)
+    }
     val navigator = remember { MetroNavigator() }
     val library = rememberMetroLibrary()
     val libraryScope = rememberCoroutineScope()
@@ -57,6 +66,7 @@ fun MetroApp(version: String = "0.1.0") {
             LocalMetroAccent provides controller.state.accent,
             LocalMetroNavigator provides navigator,
             LocalMetroThemeController provides controller,
+            LocalMetroAppSettings provides emulator,
         ) {
             MetroShell(
                 pages = listOf(
