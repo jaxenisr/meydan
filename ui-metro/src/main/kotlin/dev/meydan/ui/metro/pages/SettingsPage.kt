@@ -17,7 +17,9 @@ import androidx.compose.ui.res.stringResource
 import dev.meydan.ui.metro.LocalMetroMetrics
 import dev.meydan.ui.metro.R
 import dev.meydan.ui.metro.shell.LocalMetroNavigator
+import dev.meydan.ui.metro.shell.LocalMetroPageHeaderInset
 import dev.meydan.ui.metro.shell.MetroPage
+import dev.meydan.ui.metro.shell.rememberMetroPageScrollState
 import dev.meydan.ui.metro.widgets.MetroSettingsRow
 import dev.meydan.ui.metro.widgets.MetroSwitch
 
@@ -54,11 +56,11 @@ fun SettingsPage(modifier: Modifier = Modifier) {
     Column(
         modifier = modifier
             .fillMaxSize()
-            .verticalScroll(rememberScrollState())
+            .verticalScroll(rememberMetroPageScrollState())
             .padding(horizontal = m.contentMargin)
             .padding(bottom = m.appBarHeight + m.sectionTopGap),
     ) {
-        Spacer(Modifier.height(m.headerGap))
+        Spacer(Modifier.height(LocalMetroPageHeaderInset.current + m.headerGap))
         MetroSettingsRow(
             label = stringResource(R.string.setting_internal_resolution),
             value = stringResource(R.string.value_native),
@@ -112,11 +114,11 @@ fun GraphicsPage(modifier: Modifier = Modifier) {
     Column(
         modifier = modifier
             .fillMaxSize()
-            .verticalScroll(rememberScrollState())
+            .verticalScroll(rememberMetroPageScrollState())
             .padding(horizontal = m.contentMargin)
             .padding(bottom = m.appBarHeight + m.sectionTopGap),
     ) {
-        Spacer(Modifier.height(m.headerGap))
+        Spacer(Modifier.height(LocalMetroPageHeaderInset.current + m.headerGap))
         MetroSettingsRow(
             label = stringResource(R.string.setting_internal_resolution),
             value = stringResource(R.string.value_native),

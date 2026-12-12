@@ -21,6 +21,8 @@ import dev.meydan.ui.metro.LocalMetroColors
 import dev.meydan.ui.metro.LocalMetroMetrics
 import dev.meydan.ui.metro.MetroTokens
 import dev.meydan.ui.metro.R
+import dev.meydan.ui.metro.shell.LocalMetroPageHeaderInset
+import dev.meydan.ui.metro.shell.rememberMetroPageScrollState
 import dev.meydan.ui.metro.widgets.BarGlyph
 import dev.meydan.ui.metro.widgets.Glyph
 import dev.meydan.ui.metro.widgets.MetroLabel
@@ -37,11 +39,11 @@ fun AudioPage(modifier: Modifier = Modifier) {
     Column(
         modifier = modifier
             .fillMaxSize()
-            .verticalScroll(rememberScrollState())
+            .verticalScroll(rememberMetroPageScrollState())
             .padding(horizontal = m.contentMargin)
             .padding(bottom = m.appBarHeight + m.sectionTopGap),
     ) {
-        Spacer(Modifier.height(m.headerGap))
+        Spacer(Modifier.height(LocalMetroPageHeaderInset.current + m.headerGap))
         SliderGroup(
             label = stringResource(R.string.section_volume),
             value = volume,

@@ -15,7 +15,9 @@ import androidx.compose.ui.res.stringResource
 import dev.meydan.ui.metro.LocalMetroMetrics
 import dev.meydan.ui.metro.R
 import dev.meydan.ui.metro.shell.LocalMetroNavigator
+import dev.meydan.ui.metro.shell.LocalMetroPageHeaderInset
 import dev.meydan.ui.metro.shell.MetroPage
+import dev.meydan.ui.metro.shell.rememberMetroPageScrollState
 import dev.meydan.ui.metro.widgets.MetroTile
 
 /** The system page: eight tiles, two columns, in the spec order. */
@@ -68,10 +70,10 @@ fun SystemPage(modifier: Modifier = Modifier) {
     Column(
         modifier = modifier
             .fillMaxSize()
-            .verticalScroll(rememberScrollState())
+            .verticalScroll(rememberMetroPageScrollState())
             .padding(bottom = m.appBarHeight + m.sectionTopGap),
     ) {
-        Spacer(Modifier.height(m.headerGap))
+        Spacer(Modifier.height(LocalMetroPageHeaderInset.current + m.headerGap))
         Column(
             modifier = Modifier.padding(horizontal = m.contentMargin),
             verticalArrangement = Arrangement.spacedBy(m.tileGap),

@@ -41,6 +41,8 @@ import dev.meydan.ui.metro.R
 import dev.meydan.ui.metro.library.LibraryNotice
 import dev.meydan.ui.metro.library.MetroGame
 import dev.meydan.ui.metro.library.MetroLibraryController
+import dev.meydan.ui.metro.shell.LocalMetroPageHeaderInset
+import dev.meydan.ui.metro.shell.rememberMetroPageScrollState
 import dev.meydan.ui.metro.widgets.MetroContextMenu
 import dev.meydan.ui.metro.widgets.MetroEmptyState
 import dev.meydan.ui.metro.widgets.MetroLabel
@@ -113,10 +115,10 @@ fun LibraryPage(
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .verticalScroll(rememberScrollState())
+                .verticalScroll(rememberMetroPageScrollState())
                 .padding(bottom = m.appBarHeight + m.sectionTopGap),
         ) {
-            Spacer(Modifier.height(m.headerGap))
+            Spacer(Modifier.height(LocalMetroPageHeaderInset.current + m.headerGap))
             MetroSearchBox(
                 value = query,
                 onValueChange = { query = it },

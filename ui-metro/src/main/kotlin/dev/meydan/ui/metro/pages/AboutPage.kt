@@ -16,7 +16,9 @@ import dev.meydan.ui.metro.LocalMetroMetrics
 import dev.meydan.ui.metro.MetroTokens
 import dev.meydan.ui.metro.R
 import dev.meydan.ui.metro.shell.LocalMetroNavigator
+import dev.meydan.ui.metro.shell.LocalMetroPageHeaderInset
 import dev.meydan.ui.metro.shell.MetroPage
+import dev.meydan.ui.metro.shell.rememberMetroPageScrollState
 import dev.meydan.ui.metro.widgets.MetroLabel
 import dev.meydan.ui.metro.widgets.MetroTile
 
@@ -40,11 +42,11 @@ fun AboutPage(
     Column(
         modifier = modifier
             .fillMaxSize()
-            .verticalScroll(rememberScrollState())
+            .verticalScroll(rememberMetroPageScrollState())
             .padding(horizontal = m.contentMargin)
             .padding(bottom = m.appBarHeight + m.sectionTopGap),
     ) {
-        Spacer(Modifier.height(m.headerGap))
+        Spacer(Modifier.height(LocalMetroPageHeaderInset.current + m.headerGap))
         MetroLabel(
             text = stringResource(R.string.app_name),
             sizeSp = MetroTokens.wordmarkSize,

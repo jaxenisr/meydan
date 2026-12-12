@@ -3,6 +3,9 @@ package dev.meydan.ui.metro.shell
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.LocalOverscrollConfiguration
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -16,6 +19,7 @@ import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -27,7 +31,10 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.platform.LocalDensity
 import dev.meydan.ui.metro.LocalMetroColors
 import dev.meydan.ui.metro.LocalMetroMetrics
 import dev.meydan.ui.metro.MetroTokens
@@ -118,13 +125,23 @@ fun MetroPushedPages(navigator: MetroNavigator) {
     }
 }
 
-/** A full page with its own header zone and app bar. */
+/** A full page with its own header zone, scroll motion and app bar. */
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun PushedScreen(page: MetroPage) {
     val m = LocalMetroMetrics.current
     val c = LocalMetroColors.current
+    val density = LocalDensity.current
     val statusBar = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
     var menuOpen by remember(page) { mutableStateOf(false) }
+    val scroll = remember(page) { ScrollState(0) }
+    val titleHeight = rememberMetroTitleHeight(page.title, enabled = page.showTitle)
+    val titleHeightPx = with(density) { titleHeight.toPx() }
+    val motion = rememberMetroScrollMotion(
+        scroll = scroll,
+        titleHeight = titleHeight,
+        collapseEnabled = page.showTitle,
+    )
 
     Box(
         modifier = Modifier
@@ -133,35 +150,65 @@ private fun PushedScreen(page: MetroPage) {
             .clipToBounds(),
     ) {
         Column(modifier = Modifier.fillMaxSize()) {
-            Column(
+            MetroLabel(
+                text = page.appName.uppercase(),
+                sizeSp = MetroTokens.appNameSize,
+                color = c.text,
+                trackingEm = 0.1f,
                 modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(top = statusBar + m.headerTop),
-            ) {
-                MetroLabel(
-                    text = page.appName.uppercase(),
-                    sizeSp = MetroTokens.appNameSize,
-                    color = c.text.copy(alpha = MetroTokens.appNameAlphaRest),
-                    trackingEm = 0.1f,
-                    modifier = Modifier.padding(start = m.contentMargin),
-                )
-                if (page.showTitle) {
-                    Spacer(Modifier.height(m.appNameGap))
-                    MetroLabel(
-                        text = page.title,
-                        sizeSp = MetroTokens.titleSize,
-                        color = c.text,
-                        light = true,
-                        modifier = Modifier.padding(start = m.contentMargin),
-                    )
-                }
+                    .padding(top = statusBar + m.headerTop, start = m.contentMargin)
+                    .graphicsLayer { alpha = motion.appNameAlpha },
+            )
+            if (page.showTitle) {
+                Spacer(Modifier.height(m.appNameGap))
             }
-            page.content(
-                Modifier
+            Box(
+                modifier = Modifier
                     .weight(1f)
                     .fillMaxWidth()
                     .clipToBounds(),
-            )
+            ) {
+                CompositionLocalProvider(
+                    LocalMetroPageScroll provides scroll,
+                    LocalMetroPageHeaderInset provides titleHeight,
+                    LocalOverscrollConfiguration provides null,
+                ) {
+                    page.content(
+                        Modifier
+                            .fillMaxSize()
+                            .nestedScroll(motion.connection)
+                            .graphicsLayer {
+                                translationY = motion.translationY
+                                val pageScale = motion.scale
+                                scaleX = pageScale
+                                scaleY = pageScale
+                                rotationX = motion.rotationX
+                                transformOrigin = TransformOrigin(0.5f, 0f)
+                                cameraDistance = m.dp(MetroTokens.cameraDistanceDp).toPx()
+                            },
+                    )
+                }
+                if (page.showTitle) {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(titleHeight)
+                            .clipToBounds()
+                            .graphicsLayer {
+                                translationY = -motion.progress * titleHeightPx
+                                alpha = motion.titleAlpha
+                            },
+                    ) {
+                        MetroLabel(
+                            text = page.title,
+                            sizeSp = MetroTokens.titleSize,
+                            color = c.text,
+                            light = true,
+                            modifier = Modifier.padding(start = m.contentMargin),
+                        )
+                    }
+                }
+            }
         }
 
         MetroAppBar(

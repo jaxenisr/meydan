@@ -257,6 +257,7 @@ object MetroTokens {
     const val squeezeFastMax = 0.94f
 
     const val overscrollFactor = 0.45f
+    const val overscrollFirst = 48f
     const val overscrollMax = 96f
     const val overscrollReturn = 350
 
@@ -274,6 +275,7 @@ object MetroTokens {
     val launchCurve: Easing = CubicBezierEasing(0.13f, 0.75f, 0.35f, 1f)
     val pivotCurve: Easing = CubicBezierEasing(0.13f, 0.75f, 0.35f, 1f)
     val panoramaCurve: Easing = CubicBezierEasing(0.13f, 0.75f, 0.35f, 1f)
+    val decelerateCurve: Easing = CubicBezierEasing(0f, 0f, 0.2f, 1f)
 }
 
 /** Colours for one theme. Dark is the first theme. */

@@ -39,7 +39,9 @@ import dev.meydan.ui.metro.LocalMetroMetrics
 import dev.meydan.ui.metro.MetroTokens
 import dev.meydan.ui.metro.R
 import dev.meydan.ui.metro.shell.LocalMetroNavigator
+import dev.meydan.ui.metro.shell.LocalMetroPageHeaderInset
 import dev.meydan.ui.metro.shell.MetroPage
+import dev.meydan.ui.metro.shell.rememberMetroPageScrollState
 import dev.meydan.ui.metro.theme.LocalMetroThemeController
 import dev.meydan.ui.metro.widgets.MetroButton
 import dev.meydan.ui.metro.widgets.MetroDropdown
@@ -67,11 +69,11 @@ fun ThemePage(modifier: Modifier = Modifier) {
     Column(
         modifier = modifier
             .fillMaxSize()
-            .verticalScroll(rememberScrollState())
+            .verticalScroll(rememberMetroPageScrollState())
             .padding(horizontal = m.contentMargin)
             .padding(bottom = m.appBarHeight + m.sectionTopGap),
     ) {
-        Spacer(Modifier.height(m.headerGap))
+        Spacer(Modifier.height(LocalMetroPageHeaderInset.current + m.headerGap))
         AccentParagraph(accent = accent)
         Spacer(Modifier.height(m.sectionTopGap))
         MetroDropdown(
@@ -163,11 +165,11 @@ fun AccentColoursPage(modifier: Modifier = Modifier) {
     Column(
         modifier = modifier
             .fillMaxSize()
-            .verticalScroll(rememberScrollState())
+            .verticalScroll(rememberMetroPageScrollState())
             .padding(horizontal = m.contentMargin)
             .padding(bottom = m.appBarHeight + m.sectionTopGap),
     ) {
-        Spacer(Modifier.height(m.headerGap))
+        Spacer(Modifier.height(LocalMetroPageHeaderInset.current + m.headerGap))
         MetroTokens.accentPalette.chunked(MetroTokens.swatchColumns).forEach { row ->
             Row(horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(m.swatchGap)) {
                 row.forEach { color ->
@@ -219,11 +221,11 @@ fun LicensesPage(modifier: Modifier = Modifier) {
     Column(
         modifier = modifier
             .fillMaxSize()
-            .verticalScroll(rememberScrollState())
+            .verticalScroll(rememberMetroPageScrollState())
             .padding(horizontal = m.contentMargin)
             .padding(bottom = m.appBarHeight + m.sectionTopGap),
     ) {
-        Spacer(Modifier.height(m.headerGap))
+        Spacer(Modifier.height(LocalMetroPageHeaderInset.current + m.headerGap))
         MetroLabel(
             text = stringResource(R.string.licenses_text),
             sizeSp = MetroTokens.rowDescriptionSize,
