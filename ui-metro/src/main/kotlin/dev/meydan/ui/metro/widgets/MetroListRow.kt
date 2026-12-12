@@ -2,9 +2,7 @@ package dev.meydan.ui.metro.widgets
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -16,12 +14,15 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.input.pointer.pointerInput
 import dev.meydan.ui.metro.LocalMetroColors
 import dev.meydan.ui.metro.LocalMetroMetrics
 import dev.meydan.ui.metro.MetroTokens
@@ -39,21 +40,27 @@ fun MetroListRow(
     leading: @Composable (() -> Unit)? = null,
     showChevron: Boolean = false,
     onClick: (() -> Unit)? = null,
+    onLongClick: (() -> Unit)? = null,
 ) {
     val m = LocalMetroMetrics.current
     val c = LocalMetroColors.current
-    val interaction = remember { MutableInteractionSource() }
-    val pressed by interaction.collectIsPressedAsState()
+    var pressed by remember { mutableStateOf(false) }
 
     Box(
         modifier = modifier
             .fillMaxWidth()
             .height(m.listRow)
-            .clickable(
-                interactionSource = interaction,
-                indication = null,
-                onClick = { onClick?.invoke() },
-            )
+            .pointerInput(onClick, onLongClick) {
+                detectTapGestures(
+                    onPress = {
+                        pressed = true
+                        tryAwaitRelease()
+                        pressed = false
+                    },
+                    onTap = { onClick?.invoke() },
+                    onLongPress = { onLongClick?.invoke() },
+                )
+            }
             .background(if (pressed) c.text.copy(alpha = MetroTokens.pressDim) else Color.Transparent)
             .padding(horizontal = m.listSidePad),
     ) {

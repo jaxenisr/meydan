@@ -46,6 +46,7 @@ class MetroPage(
     val showTitle: Boolean = true,
     val circles: List<BarCircle> = emptyList(),
     val menuItems: List<String> = emptyList(),
+    val onMenuItem: (Int) -> Unit = {},
     val content: @Composable (Modifier) -> Unit,
 )
 
@@ -161,6 +162,7 @@ fun MetroShell(pages: List<MetroPage>) {
             menuItems = page.menuItems,
             isOpen = menuOpen,
             onOpenChange = { menuOpen = it },
+            onMenuClick = page.onMenuItem,
             modifier = Modifier
                 .align(Alignment.BottomCenter)
                 .fillMaxWidth()

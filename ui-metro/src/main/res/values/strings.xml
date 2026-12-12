@@ -93,8 +93,22 @@
 
     <!-- Lists and states -->
     <string name="library_empty">No games yet. Install a cia file to start.</string>
+    <string name="library_no_match">No game matches that name.</string>
     <string name="library_last_played">last played</string>
     <string name="library_play_count">play count</string>
+    <string name="library_unfavorite">Unfavorite</string>
+    <string name="library_size_mb">%1$s MB</string>
+    <string name="library_size_gb">%1$s GB</string>
+    <string name="library_remove_question">Remove %1$s from the library?</string>
+    <string name="library_properties_file">file</string>
+    <string name="library_properties_size">size</string>
+    <string name="library_properties_path">path</string>
+    <string name="library_notice_installed">Game copied to the library.</string>
+    <string name="library_notice_not_a_game">That file is not a 3DS game.</string>
+    <string name="library_notice_install_failed">The copy failed.</string>
+    <string name="library_notice_core_missing">The core is not connected yet.</string>
+    <string name="library_notice_removed">Game removed.</string>
+    <string name="library_notice_remove_failed">The file could not be removed.</string>
     <string name="about_version">version %1$s</string>
     <string name="about_description">A 3DS frontend with the look and motion of Windows Phone.</string>
     <string name="about_copyright">GPLv3. The core is Azahar.</string>

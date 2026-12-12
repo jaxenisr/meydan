@@ -9,11 +9,14 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import dev.meydan.ui.metro.LocalMetroColors
 import dev.meydan.ui.metro.LocalMetroMetrics
 import dev.meydan.ui.metro.MetroTokens
 import dev.meydan.ui.metro.R
+import dev.meydan.ui.metro.shell.LocalMetroNavigator
+import dev.meydan.ui.metro.shell.MetroPage
 import dev.meydan.ui.metro.widgets.MetroLabel
 import dev.meydan.ui.metro.widgets.MetroTile
 
@@ -25,6 +28,15 @@ fun AboutPage(
 ) {
     val m = LocalMetroMetrics.current
     val c = LocalMetroColors.current
+    val navigator = LocalMetroNavigator.current
+    val uriHandler = LocalUriHandler.current
+    val appName = stringResource(R.string.app_name)
+    val sourceUrl = stringResource(R.string.about_source)
+    val licensesPage = MetroPage(
+        title = stringResource(R.string.page_licenses),
+        appName = appName,
+        content = { LicensesPage(it) },
+    )
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -55,13 +67,13 @@ fun AboutPage(
         Spacer(Modifier.height(m.sectionTopGap))
         MetroTile(
             label = stringResource(R.string.tile_licenses),
-            onClick = {},
+            onClick = { navigator?.push(licensesPage) },
             wide = true,
         )
         Spacer(Modifier.height(m.tileGap))
         MetroTile(
             label = stringResource(R.string.tile_source_code),
-            onClick = {},
+            onClick = { runCatching { uriHandler.openUri(sourceUrl) } },
             wide = true,
         )
         Spacer(Modifier.height(m.sectionTopGap))

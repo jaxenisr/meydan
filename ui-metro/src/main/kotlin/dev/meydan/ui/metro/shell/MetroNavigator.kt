@@ -169,6 +169,7 @@ private fun PushedScreen(page: MetroPage) {
             menuItems = page.menuItems,
             isOpen = menuOpen,
             onOpenChange = { menuOpen = it },
+            onMenuClick = page.onMenuItem,
             modifier = Modifier
                 .align(Alignment.BottomCenter)
                 .fillMaxWidth()

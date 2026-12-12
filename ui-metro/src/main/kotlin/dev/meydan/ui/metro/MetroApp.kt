@@ -7,9 +7,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import dev.meydan.ui.metro.library.rememberMetroLibrary
 import dev.meydan.ui.metro.pages.AboutPage
 import dev.meydan.ui.metro.pages.LibraryPage
 import dev.meydan.ui.metro.pages.SystemPage
@@ -24,6 +26,7 @@ import dev.meydan.ui.metro.theme.MetroThemeController
 import dev.meydan.ui.metro.widgets.BarCircle
 import dev.meydan.ui.metro.widgets.BarGlyph
 import dev.meydan.ui.metro.widgets.Glyph
+import kotlinx.coroutines.launch
 
 /**
  * The one entry point of the UI. It owns the scale factor, the saved theme and
@@ -37,6 +40,8 @@ fun MetroApp(version: String = "0.1.0") {
         MetroSettingsStore.save(context, controller.state)
     }
     val navigator = remember { MetroNavigator() }
+    val library = rememberMetroLibrary()
+    val libraryScope = rememberCoroutineScope()
     val colors = if (controller.state.dark) DarkColors else LightColors
 
     BoxWithConstraints(
@@ -71,12 +76,14 @@ fun MetroApp(version: String = "0.1.0") {
                         circles = listOf(
                             BarCircle(
                                 label = stringResource(R.string.action_install_cia),
-                                onClick = {},
+                                onClick = library.openInstaller,
                                 icon = { BarGlyph(Glyph.Plus) },
                             ),
                             BarCircle(
                                 label = stringResource(R.string.action_refresh),
-                                onClick = {},
+                                onClick = {
+                                    libraryScope.launch { library.controller.refresh() }
+                                },
                                 icon = { BarGlyph(Glyph.Refresh) },
                             ),
                         ),
@@ -84,7 +91,12 @@ fun MetroApp(version: String = "0.1.0") {
                             stringResource(R.string.menu_install_cia_file),
                             stringResource(R.string.menu_system_files),
                         ),
-                        content = { modifier -> LibraryPage(modifier) },
+                        onMenuItem = { index ->
+                            if (index == 0) library.openInstaller()
+                        },
+                        content = { modifier ->
+                            LibraryPage(controller = library.controller, modifier = modifier)
+                        },
                     ),
                     MetroPage(
                         title = stringResource(R.string.page_about),
